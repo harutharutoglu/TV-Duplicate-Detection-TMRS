@@ -61,6 +61,19 @@ step only; the clustering step of the MSM method [5] is not reimplemented.
 - **Measures:** pair quality (PQ), pair completeness (PC), F1\*, F1, and the
   fraction of comparisons relative to all possible pairs. Varying `r` gives
   different fractions of comparisons.
+- **Area under the curve (AUC):** each curve (PC, PQ, F1\* and F1 against the
+  fraction of comparisons) is summarised by its area. The area is computed with
+  the trapezoid rule over the logarithm (base 10) of the fraction of
+  comparisons, which is the axis used in the figures. It is restricted to the
+  range of fractions that every method and every bootstrap covers, so all methods
+  are compared on the same stretch of the curve, and it is divided by the width
+  of that range, so the result is the average height of the curve and lies
+  between 0 and 1. The AUC is computed separately for each bootstrap and
+  reported as mean and standard deviation. Because all methods use the same
+  random splits, the AUCs are also compared pair by pair: for each method the
+  difference to our method is reported, together with the share of bootstraps in
+  which our method has the larger AUC.
+
 
 ### About `modelID`
 
@@ -75,7 +88,7 @@ results.
 
 The top folder contains the following files and folders:
 
-- `run_experiments.py` runs all methods and produces the figure and the table.
+- `run_experiments.py` runs all methods and produces the figure and the tables.
 - `requirements.txt` lists the Python packages that are needed.
 - `data/` is the folder where the dataset `TVs-all-merged.json` must be placed.
   The dataset itself is not included in the repository.
@@ -89,7 +102,8 @@ The `src/` folder contains these modules:
   representations.
 - `lsh.py` implements MinHash, the banding step and LSH on a subset of products.
 - `classifier.py` contains the rules and the Jaccard similarity.
-- `evaluation.py` computes PQ, PC, F1\* and F1 and runs the stratified bootstrap.
+- `evaluation.py` computes PQ, PC, F1\* and F1, runs the stratified bootstrap
+  and computes the AUC of the curves and the paired comparison between methods.
 - `plotting.py` creates the figures and the summary table.
 
 ## Installation and usage
@@ -108,9 +122,11 @@ python run_experiments.py
 ```
 
 The script prints the data checks (1624 products and 399 duplicate pairs), runs
-the bootstrap for all methods, saves the figure as `lsh_results_five.png` and
-`lsh_results_five.pdf`, and prints a table with PC, PQ, F1\* and F1 at fixed
-fractions of comparisons. With 20 bootstraps it takes about 10 minutes.
+the bootstrap for all methods and saves the figure as `lsh_results_five.png` and
+`lsh_results_five.pdf`. It prints three tables: PC, PQ, F1\* and F1 at fixed
+fractions of comparisons, the AUC of every method and measure (mean and standard
+deviation over the bootstraps), and the paired AUC differences between our
+method and each baseline. With 20 bootstraps it takes about 10 minutes.
 
 ### Settings
 
