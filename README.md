@@ -74,14 +74,6 @@ step only; the clustering step of the MSM method [6] is not reimplemented.
   difference to our method is reported, together with the share of bootstraps in
   which our method has the larger AUC.
 
-
-### About `modelID`
-
-The `modelID` field is read in exactly one place (`load_true_pairs` in
-`src/data.py`) to build the gold labels for training and evaluation. It is never
-used as a feature or by the classifier. Many titles contain the model code as
-text (about 82%), so title-based features can contain it.
-
 ## Repository structure
 
 The top folder contains the following files and folders:
