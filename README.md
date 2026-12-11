@@ -71,8 +71,8 @@ step only; the clustering step of the MSM method [6] is not reimplemented.
   between 0 and 1. The AUC is computed separately for each bootstrap and
   reported as mean and standard deviation. Because all methods use the same
   random splits, the AUCs are also compared pair by pair: for each method the
-  difference to our method is reported, together with the share of bootstraps in
-  which our method has the larger AUC.
+  difference to the proposed attribute + n-gram method is reported, together with the share of bootstraps in
+  which the proposed method has the larger AUC.
 
 ## Repository structure
 
@@ -87,7 +87,7 @@ The `src/` folder contains these modules:
 
 - `data.py` loads the data, cleans the text and builds the true pairs.
 - `attributes.py` extracts brand, size, refresh rate, resolution and TV type.
-- `representations.py` builds our representation and the baseline
+- `representations.py` builds this paper's proposed attribute + n-gram representation and the baseline
   representations.
 - `lsh.py` implements MinHash, the banding step and LSH on a subset of products.
 - `classifier.py` contains the rules and the Jaccard similarity.
@@ -113,7 +113,7 @@ The script prints the data checks (1624 products and 399 duplicate pairs), runs
 the bootstrap for all methods and saves the figure as `lsh_results_five.png` and
 `lsh_results_five.pdf`. It prints three tables: PC, PQ, F1\* and F1 at fixed
 fractions of comparisons, the AUC of every method and measure (mean and standard
-deviation over the bootstraps), and the paired AUC differences between our
+deviation over the bootstraps), and the paired AUC differences between the paper's proposed
 method and each baseline.
 
 ### Settings
