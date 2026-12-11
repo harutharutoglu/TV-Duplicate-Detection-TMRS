@@ -144,4 +144,4 @@ The paths and the number of hash functions (600) can be changed in
 
 ## License
 
-TODO (for example MIT, see `LICENSE`).
+The MIT license was used for this repository.
