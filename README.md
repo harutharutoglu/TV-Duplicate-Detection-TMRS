@@ -33,8 +33,8 @@ Course assignment: Text mining and recommender systems (2026) Author: Harut Haru
 
 ## Baselines
 
-- **MSMP** [6]: model words from the title.
-- **MSMP+** [7]: model words from the title and from the values, with cleaned
+- **MSMP** [7]: model words from the title.
+- **MSMP+** [4]: model words from the title and from the values, with cleaned
   units.
 - **MSMP (clean)** and **MSMP+ (clean)**: the same two methods with the cleaning
   of this project.
@@ -42,7 +42,7 @@ Course assignment: Text mining and recommender systems (2026) Author: Harut Haru
 All methods generate candidate pairs with their own representation but use the
 same scorer (our Jaccard similarity and rules), so the comparison isolates the
 effect of the LSH representation. These are our reimplementations of the LSH
-step only; the clustering step of the MSM method [5] is not reimplemented.
+step only; the clustering step of the MSM method [6] is not reimplemented.
 
 ## Evaluation
 
@@ -140,21 +140,22 @@ The settings are defined at the top of `run_experiments.py`.
 The paths and the number of hash functions (600) can be changed in
 `run_experiments.py` and `src/lsh.py`.
 
-## References
+## References (in the same order as seen in the paper)
 
-- [5] van Bezu, R., Borst, S., Rijkse, R., Verhagen, J., Frasincar, F.,
-  Vandic, D.: Multi-component similarity method for Web product duplicate
-  detection. In: 30th Symposium on Applied Computing (SAC 2015), pp. 761-768.
-  ACM (2015)
-- [6] van Dam, I., van Ginkel, G., Kuipers, W., Nijenhuis, N., Vandic, D.,
-  Frasincar, F.: Duplicate detection in web shops using LSH to reduce the number
-  of computations. In: 31st ACM Symposium on Applied Computing (SAC 2016),
-  pp. 772-779. ACM (2016)
-- [7] Hartveld, A., van Keulen, M., Mathol, D., van Noort, T., Plaatsman, T.,
+- [4] Hartveld, A., van Keulen, M., Mathol, D., van Noort, T., Plaatsman, T.,
   Frasincar, F., Schouten, K.: An LSH-based model-words-driven product duplicate
   detection method. In: 30th International Conference on Advanced Information
   Systems Engineering (CAiSE 2018), Lecture Notes in Computer Science, vol.
   10816, pp. 149-161. Springer (2018)
+- [6] van Bezu, R., Borst, S., Rijkse, R., Verhagen, J., Frasincar, F.,
+  Vandic, D.: Multi-component similarity method for Web product duplicate
+  detection. In: 30th Symposium on Applied Computing (SAC 2015), pp. 761-768.
+  ACM (2015)
+- [7] van Dam, I., van Ginkel, G., Kuipers, W., Nijenhuis, N., Vandic, D.,
+  Frasincar, F.: Duplicate detection in web shops using LSH to reduce the number
+  of computations. In: 31st ACM Symposium on Applied Computing (SAC 2016),
+  pp. 772-779. ACM (2016)
+
 
 ## License
 
