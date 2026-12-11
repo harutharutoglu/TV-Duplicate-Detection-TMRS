@@ -80,9 +80,7 @@ step only; the clustering step of the MSM method [5] is not reimplemented.
 The `modelID` field is read in exactly one place (`load_true_pairs` in
 `src/data.py`) to build the gold labels for training and evaluation. It is never
 used as a feature or by the classifier. Many titles contain the model code as
-text (about 82%), so title-based features can contain it. We checked that
-removing the field from the data after the labels are built does not change the
-results.
+text (about 82%), so title-based features can contain it.
 
 ## Repository structure
 
