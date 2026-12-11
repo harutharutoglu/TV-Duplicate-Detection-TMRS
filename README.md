@@ -81,7 +81,6 @@ The top folder contains the following files and folders:
 - `run_experiments.py` runs all methods and produces the figure and the tables.
 - `requirements.txt` lists the Python packages that are needed.
 - `data/` is the folder where the dataset `TVs-all-merged.json` must be placed.
-  The dataset itself is not included in the repository.
 - `src/` contains the code, with one module for each step of the method.
 
 The `src/` folder contains these modules:
