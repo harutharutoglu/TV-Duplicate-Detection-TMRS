@@ -40,8 +40,8 @@ Course assignment: Text mining and recommender systems (2026) Author: Harut Haru
   of this project.
 
 All methods generate candidate pairs with their own representation but use the
-same scorer (our Jaccard similarity and rules), so the comparison isolates the
-effect of the LSH representation. These are our reimplementations of the LSH
+same scorer (Jaccard similarity and rules as implemented in this paper), so the comparison isolates the
+effect of the LSH representation. These methods use this paper's reimplementations of the LSH
 step only; the clustering step of the MSM method [6] is not reimplemented.
 
 ## Evaluation
