@@ -97,14 +97,13 @@ The `src/` folder contains these modules:
 
 ## Installation and usage
 
-Python 3.9 or newer is required. Install the packages with
+Python 3.9 or newer is required. The required packages can be installed using
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Download the dataset `TVs-all-merged.json` (provided with the assignment) and
-place it in the `data/` folder. Then run, from the top folder,
+Then run, from the top folder,
 
 ```bash
 python run_experiments.py
@@ -115,7 +114,7 @@ the bootstrap for all methods and saves the figure as `lsh_results_five.png` and
 `lsh_results_five.pdf`. It prints three tables: PC, PQ, F1\* and F1 at fixed
 fractions of comparisons, the AUC of every method and measure (mean and standard
 deviation over the bootstraps), and the paired AUC differences between our
-method and each baseline. With 20 bootstraps it takes about 10 minutes.
+method and each baseline.
 
 ### Settings
 
